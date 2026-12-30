@@ -44,7 +44,7 @@
     }
     .time {
       font-variant-numeric: tabular-nums;
-      font-size: clamp(2.6rem, 11vw, 4rem);
+      font-size: clamp(2.3rem, 9.5vw, 3.6rem);
       font-weight: 700;
       letter-spacing: 1px;
     }
@@ -114,7 +114,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = "stopwatch_laps_v1";
+      const STORAGE_KEY = "stopwatch_laps_ms_v1";
       const errorBar = document.getElementById("errorBar");
       const displayEl = document.getElementById("display");
       const startBtn = document.getElementById("startBtn");
@@ -156,9 +156,9 @@
       let laps = loadLaps();
 
       function formatMs(ms) {
-        const totalCentis = Math.max(0, Math.floor(ms / 100));
-        const centis = totalCentis % 1000;
-        const totalSec = Math.floor(totalCentis / 100);
+        const safeMs = Math.max(0, Math.floor(ms));
+        const millis = safeMs % 1000;
+        const totalSec = Math.floor(safeMs / 1000);
         const secs = totalSec % 60;
         const mins = Math.floor(totalSec / 60);
         return (
@@ -166,7 +166,7 @@
           ":" +
           String(secs).padStart(2, "0") +
           "." +
-          String(centis).padStart(3, "0")
+          String(millis).padStart(3, "0")
         );
       }
 
@@ -183,7 +183,7 @@
         const durations = laps.map((l) => l.split);
         const minVal = laps.length >= 2 ? Math.min.apply(null, durations) : null;
         const maxVal = laps.length >= 2 ? Math.max.apply(null, durations) : null;
-        
+
         lapsEl.innerHTML = laps
           .slice()
           .reverse()
