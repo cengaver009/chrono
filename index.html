@@ -100,16 +100,16 @@
     <div id="errorBar" class="error-bar"></div>
 
     <section class="display-card">
-      <div id="display" class="time">00:00.00</div>
+      <div id="display" class="time">00:00.000</div>
     </section>
 
     <section class="controls">
-      <button id="startBtn" type="button" class="btn-start">Baþlat</button>
+      <button id="startBtn" type="button" class="btn-start">BaÅŸlat</button>
       <button id="lapBtn" type="button" class="btn-lap" disabled>Tur</button>
-      <button id="resetBtn" type="button" class="btn-reset" disabled>Sýfýrla</button>
+      <button id="resetBtn" type="button" class="btn-reset" disabled>SÄ±fÄ±rla</button>
     </section>
 
-    <section id="laps" class="laps" aria-label="Tur kayýtlarý"></section>
+    <section id="laps" class="laps" aria-label="Tur kayÄ±tlarÄ±"></section>
   </main>
 
   <script>
@@ -129,7 +129,7 @@
       }
 
       window.addEventListener("error", (e) => {
-        showError("Hata: " + (e.message || "Bilinmeyen betik hatasý"));
+        showError("Hata: " + (e.message || "Bilinmeyen betik hatasÄ±"));
       });
 
       function loadLaps() {
@@ -156,8 +156,8 @@
       let laps = loadLaps();
 
       function formatMs(ms) {
-        const totalCentis = Math.max(0, Math.floor(ms / 10));
-        const centis = totalCentis % 100;
+        const totalCentis = Math.max(0, Math.floor(ms / 100));
+        const centis = totalCentis % 1000;
         const totalSec = Math.floor(totalCentis / 100);
         const secs = totalSec % 60;
         const mins = Math.floor(totalSec / 60);
@@ -166,7 +166,7 @@
           ":" +
           String(secs).padStart(2, "0") +
           "." +
-          String(centis).padStart(2, "0")
+          String(centis).padStart(3, "0")
         );
       }
 
@@ -177,7 +177,7 @@
       function renderLaps() {
         if (!lapsEl) return;
         if (!laps.length) {
-          lapsEl.innerHTML = '<div class="lap-row" style="color:var(--muted)">Henüz tur kaydý yok</div>';
+          lapsEl.innerHTML = '<div class="lap-row" style="color:var(--muted)">HenÃ¼z tur kaydÄ± yok</div>';
           return;
         }
         const durations = laps.map((l) => l.split);
@@ -250,9 +250,9 @@
           lastLapTotal = 0;
           laps = [];
           try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
-          if (displayEl) displayEl.textContent = "00:00.00";
+          if (displayEl) displayEl.textContent = "00:00.000";
           if (startBtn) {
-            startBtn.textContent = "Baþlat";
+            startBtn.textContent = "BaÅŸlat";
             startBtn.className = "btn-start";
           }
           if (lapBtn) lapBtn.disabled = true;
